@@ -23,6 +23,9 @@ void print_squares(int n)
 
 int main(void)
 {
+    printf("n=0 (expect no output):\n");
+    print_squares(0);
+    printf("n=5 (expect 0 1 4 9 16):\n");
     print_squares(5);
     return (0);
 }

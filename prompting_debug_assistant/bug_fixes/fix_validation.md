@@ -88,13 +88,14 @@ Originals in `bug_snippets/` were not modified. Each fixed file contains the AI'
 ```
 
 ## Bug 6 – bug6_fixed.c
+**Command**: `gcc -Wall -Wextra -fsanitize=address -g bug6_fixed.c -o bug6_check && ./bug6_check`
 ```diff
-- **Input**: print_squares(5)
+- **Input**: print_squares(0), printed under the header "n=0 (expect no output):"
+- **Expected Output**: no lines after the header
+- **Actual Output**: no lines after the header ✅
+- **Input**: print_squares(5), printed under the header "n=5 (expect 0 1 4 9 16):"
 - **Expected Output**: 0, 1, 4, 9, 16 (one per line)
 - **Actual Output**: 0, 1, 4, 9, 16 ✅
 - **AddressSanitizer**: no errors, exit code 0 ✅
-- **Input**: print_squares(0)
-- **Expected Output**: no output
-- **Actual Output**: 0 lines ✅
-- **Manual tweak**: none. The loop condition `i < n` was used, and the array size stays 5.
+- **Manual tweak**: `main` now calls `print_squares(0)` before `print_squares(5)`, so the executable itself tests both cases. The loop condition `i < n` was used, and the array size stays 5.
 ```
