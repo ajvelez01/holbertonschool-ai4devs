@@ -302,8 +302,8 @@ components:
           example: WBH-001
         price:
           type: number
-          exclusiveMinimum: true
-          minimum: 0
+          minimum: 0.01
+          description: Must be greater than 0 (minimum one cent)
           example: 199.99
         category:
           type: string

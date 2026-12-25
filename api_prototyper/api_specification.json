@@ -235,7 +235,7 @@
           "name": { "type": "string", "minLength": 2, "maxLength": 200, "example": "Wireless Bluetooth Headphones" },
           "description": { "type": "string" },
           "sku": { "type": "string", "description": "Unique across the catalog", "example": "WBH-001" },
-          "price": { "type": "number", "exclusiveMinimum": true, "minimum": 0, "example": 199.99 },
+          "price": { "type": "number", "minimum": 0.01, "description": "Must be greater than 0 (minimum one cent)", "example": 199.99 },
           "category": { "type": "string", "description": "Must exist in the category catalog", "example": "Electronics" },
           "stock": { "type": "integer", "minimum": 0, "example": 50 },
           "lowStockThreshold": { "type": "integer", "minimum": 0, "default": 5 }

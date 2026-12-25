@@ -39,7 +39,15 @@ This folder contains the OpenAPI 3.0 specification for the Inventory API, genera
 2. Paste the contents of `api_specification.yaml`, or use **File > Import file** and select `api_specification.json`.
 3. Review the endpoints and try the examples.
 
+## Validation rules in the schema
+
+- **Price:** `price` must be greater than 0. It is defined as `minimum: 0.01` (one cent), which is valid in both OpenAPI 3.0.3 and 3.1.
+- **Stock:** `stock` and `stockAfter` cannot be negative.
+- **SKU:** `sku` must be unique across the catalog (enforced by the implementation, described in the field).
+- **Stock movements:** `type` accepts only `in` or `out`, and `quantity` must be at least 1.
+
 ## Notes
 
 - Server URLs (`api.inventory.example.com`) are placeholders. Replace them with the real hosts before use.
+- The "Execute" button in Swagger Editor fails with "Failed to fetch" while those placeholder URLs are used. This is expected until a running API exists at a real URL.
 - The specification was AI-generated and should be checked against the requirements and against the running implementation once it exists.
