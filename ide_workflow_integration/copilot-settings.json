@@ -1,0 +1,50 @@
+{
+  "description": "Project-level AI assistant configuration for the IDE Workflow Integration project. Copilot does not read this file natively; it documents the rules and workflows used in this project.",
+  "languages": {
+    "javascript": {
+      "runtime": "node-14",
+      "framework": "express",
+      "style_guide": "airbnb",
+      "semicolons": true,
+      "quotes": "single",
+      "test_framework": "jest",
+      "rules": [
+        "Use async/await instead of raw promise chains",
+        "Validate all request bodies before using them",
+        "Never log passwords or tokens"
+      ]
+    },
+    "python": {
+      "runtime": "python-3.8",
+      "style_guide": "black",
+      "type_hints": true,
+      "max_line_length": 88,
+      "test_framework": "pytest",
+      "rules": [
+        "Add type hints to all public functions",
+        "Use f-strings for string formatting",
+        "Do not use features newer than Python 3.8"
+      ]
+    }
+  },
+  "workflows": {
+    "code_review": {
+      "enabled": true,
+      "trigger": "manual",
+      "focus_areas": ["security", "performance", "input validation"],
+      "output": "inline comments with severity (high, medium, low)"
+    },
+    "doc_generator": {
+      "enabled": true,
+      "trigger": "manual",
+      "targets": ["README.md", "api_specification.yaml"],
+      "output": "updated Markdown sections, no changes to code"
+    },
+    "test_generator": {
+      "enabled": true,
+      "trigger": "manual",
+      "coverage_target": 80,
+      "output": "Jest tests for JavaScript, pytest tests for Python"
+    }
+  }
+}
