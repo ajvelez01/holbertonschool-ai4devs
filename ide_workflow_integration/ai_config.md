@@ -6,7 +6,7 @@
 - **Copilot Chat:** built into VS Code, depends on the extension above.
 
 ## Configuration File
-- File: `copilot-settings.json`, located in the project root (`ide_workflow_integration`).
+- File: `settings.json`, located in the project root (`ide_workflow_integration`).
 - Purpose: defines language-specific rules and the AI workflows used in this project.
 - Note: Copilot does not read this file automatically. It serves as the project's written standard, and the rules are applied by including them in Copilot Chat prompts or by following them manually.
 
@@ -36,10 +36,10 @@ All workflows are triggered manually for now.
 
 ## How to Use the Code Review Workflow
 1. Open the file to review in VS Code.
-2. In Copilot Chat (`Ctrl+Alt+I`), type: "Review this file using the code review rules in copilot-settings.json, focusing on security, performance, and input validation."
+2. In Copilot Chat (`Ctrl+Alt+I`), type: "Review this file using the code review rules in settings.json, focusing on security, performance, and input validation."
 3. Check each suggestion before applying it.
 
 ## Verification
-- [ ] `copilot-settings.json` is in the project root
+- [ ] `settings.json` is in the project root
 - [ ] Copilot Chat responds to a test prompt that references the rules
 - [ ] Code review workflow tested on one file
