@@ -47,3 +47,18 @@ Each section explains a code area that the Pain Points in `codebase_overview.md`
   - Keep the header counts and check them automatically during the build, so they cannot drift.
   - Document the stack's use of RAM next to the variable map, so the 12 free bytes are not mistaken for fully usable space.
   - Before adding a feature, list which existing variables can be shared safely (see Section 2), instead of adding new bytes.
+
+## Section 4 – PlaceETInPit: placing the character in a pit (game logic with shared state)
+
+**Location**: `PlaceETInPit`, around line 828, with the related routine `SetPitNumberForEightPits` around line 884.
+
+- **Plain English**: The game has eight pits. This routine decides where E.T. appears in the current pit, which means choosing a horizontal position and a vertical state, and storing them in the variables that the drawing code reads later. The drawing code does not know about pits; it only reads the stored values. So the logic of the game and the drawing code communicate only through shared RAM.
+- **Pattern**: Game state stored in zero-page variables and updated by subroutines, with a second routine (`SetPitNumberForEightPits`) that prepares the pit number before placement. The code uses the same kind of table and index lookups seen elsewhere in the file, where a value selects one entry of a small table.
+- **Issues**:
+  - The placement depends on values written by other routines. If the order of calls changes, E.T. can appear in the wrong pit or at the wrong position for one frame.
+  - Pit numbers and positions are encoded as small numbers in tables, so a typo in one table entry is hard to find by reading.
+  - Changing the number of pits means changing several tables and the routines that index them, with no check that all of them agree.
+- **Improvements**:
+  - Write the valid range of the pit number next to `SetPitNumberForEightPits`, so a change to the count is visible in one place.
+  - Document which variables `PlaceETInPit` writes and which drawing routine reads them, as a short list above the routine.
+  - Test the placement logic with an emulator by stepping through each of the eight pits and checking where E.T. appears.
