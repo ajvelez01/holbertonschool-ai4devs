@@ -1,0 +1,54 @@
+graph TD
+  A["Mobile Apps iOS and Android"]
+  B["Web Dashboard"]
+  G["API Gateway"]
+  C["Auth Service"]
+  D["Verification Service"]
+  E["Matching Service"]
+  F["Location Service GPS"]
+  H["Carbon Service"]
+  I["Scheduling Service"]
+  J["Payment Service"]
+  K["Notification Service"]
+  L["Reporting Service"]
+  M["Corporate Service"]
+  Q["Event Queue"]
+  DB1[("Auth DB")]
+  DB2[("Verification DB")]
+  DB3[("Matching DB")]
+  DB4[("Carbon DB")]
+  DB5[("Scheduling DB")]
+  DB6[("Payment DB")]
+  DB7[("Reporting DB")]
+  DB8[("Corporate DB")]
+  PSP["Payment Processor"]
+  MAP["Maps Provider"]
+  A --> G
+  B --> G
+  G --> C
+  G --> E
+  G --> F
+  G --> I
+  G --> J
+  G --> L
+  G --> M
+  C --> DB1
+  C --> D
+  D --> DB2
+  E --> F
+  E --> H
+  E --> MAP
+  E --> DB3
+  F --> DB3
+  H --> DB4
+  H --> Q
+  I --> DB5
+  I --> E
+  J --> DB6
+  J --> PSP
+  J --> Q
+  L --> DB7
+  Q --> K
+  Q --> L
+  M --> DB8
+  M --> D
