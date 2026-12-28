@@ -1,0 +1,38 @@
+graph TD
+  subgraph Clients
+    A["Mobile Apps iOS and Android"]
+    B["Web Dashboard"]
+  end
+  subgraph Backend ["Backend Monolith"]
+    C["Authentication Module"]
+    D["Driver and User Verification"]
+    E["Ride Matching Module"]
+    F["Carbon Calculation Module"]
+    G["Scheduling and Group Module"]
+    H["Payments Module"]
+    I["Notification Module"]
+    J["Reporting Module"]
+    K["Corporate Integration Module"]
+  end
+  L[("Central Database")]
+  M["Maps Provider"]
+  N["Payment Processor"]
+  A --> C
+  A --> E
+  A --> G
+  A --> H
+  B --> C
+  B --> J
+  B --> K
+  C --> D
+  E --> F
+  E --> G
+  E --> L
+  F --> L
+  G --> I
+  H --> N
+  H --> L
+  D --> L
+  J --> L
+  K --> L
+  E --> M
